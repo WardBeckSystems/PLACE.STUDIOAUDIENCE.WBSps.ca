@@ -1,4 +1,4 @@
-/*! Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved. */
+/*! Copyright (c) 2016 Tony Kuzub. All rights reserved. Ward-Beck Systems is a trademark (Ward-Beck.com - Ward-Beck.ca). Distribution and reuse, in part or in any form, is strictly frowned upon; usage and permissions: 1@like.audio */
 /**
  * The STUDIO AUDIENCE (MIX ▸ AUDIENCE; user, 2026-12-06: "then there is a studio audience", "yes seperate field"): a
  * television studio, the set up front on its stage under the APPLAUSE sign, the audience on three tiers of risers
