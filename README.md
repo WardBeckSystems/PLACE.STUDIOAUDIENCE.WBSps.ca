@@ -1,0 +1,17 @@
+# StudioAudience.WBSps.ca
+
+The **STUDIO AUDIENCE** of the Ward-Beck XTM (the footer's MIX drop-up): like the STAGE, a place to mix in, here a
+television studio: the set up front on its stage under the APPLAUSE sign, the audience on three tiers of risers rising
+back toward the cameras.
+
+| | |
+|---|---|
+| Where a position stands | Across is left … right. On the set it is on the front speakers; the higher up the risers the audience sits, the more it turns toward the surrounds (the top tier three quarters there, in 4.0 and 5.1) and the more of the **room** is heard with it. |
+| How tall it stands | How loud: flat = OFF … +10 dB. The lit core up the column is its meter. |
+| What stands there | Its WHAT on the POSITION: the hosts' mics and the audience's seats to start; a podium, a drum set, a guitar … |
+
+The rack is ten modules: the STUDIO AUDIENCE eight wide (M456), the POSITION picked (M456B) and the MASTER (M477).
+`web/index.ts` is the place; the rack, faces, camera, props and hand are the XTM's venue kit (`src/modules/venue`).
+The Audio Tap mixes (`apps/venues`, `/api/audience`) to `wbs-audience-mix`, with its own AES67 transmitter.
+
+Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
