@@ -1,4 +1,4 @@
-# StudioAudience.WBSps.ca
+# PLACE.STUDIOAUDIENCE.WBSps.ca
 
 The **STUDIO AUDIENCE** of the Ward-Beck XTM (the footer's MIX drop-up): like the STAGE, a place to mix in, here a
 television studio: the set up front on its stage under the APPLAUSE sign, the audience on three tiers of risers rising
@@ -12,6 +12,6 @@ back toward the cameras.
 
 The rack is ten modules: the STUDIO AUDIENCE eight wide (M456), the POSITION picked (M456B) and the MASTER (M477).
 `web/index.ts` is the place; the rack, faces, camera, props and hand are the XTM's venue kit (`src/modules/venue`).
-The Audio Tap mixes ([Stage.WBSps.ca](https://github.com/WardBeckSystems/Stage.WBSps.ca) `rust/venues`, `/api/audience`) to `wbs-audience-mix`, with its own AES67 transmitter.
+The Audio Tap mixes ([PLACE.STAGE.WBSps.ca](https://github.com/WardBeckSystems/PLACE.STAGE.WBSps.ca) `rust/venues`, `/api/audience`) to `wbs-audience-mix`, with its own AES67 transmitter.
 
 Copyright (c) 2026 Ward-Beck Systems (Ward-Beck.com - Ward-Beck.ca). All rights reserved.
