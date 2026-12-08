@@ -10,7 +10,7 @@
  *   how tall it stands        how loud (flat = OFF … +10 dB); the lit core up it is its meter
  *
  * Positions 1-4 start as the hosts' mics on the set, 5-16 the audience's seats; what stands at each is its WHAT. The
- * TAP mixes (apps/venues, /api/audience) to wbs-audience-mix. The rack, the faces and the hand are the venue kit
+ * TAP mixes (Stage.WBSps.ca/rust/venues, /api/audience) to wbs-audience-mix. The rack, the faces and the hand are the venue kit
  * (src/modules/venue): this is the place.
  */
 
