@@ -1,0 +1,8 @@
+{
+  "views": [
+    {"view": "audience", "minModules": 3, "models": ["M456", "M456B", "M477"]}
+  ],
+  "api": [
+    {"path": "/api/audience", "keys": ["venue", "pick", "positions", "master"]}
+  ]
+}
