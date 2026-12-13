@@ -20,6 +20,7 @@
 
 import { PlaceView } from '../../src/modules/venue/view';
 import type { Place, V3, Draw } from '../../src/modules/venue/set';
+import { textPic } from '../../src/modules/venue/glow-pics';
 import type { Format } from '../../src/modules/venue/client';
 import { box } from '../../src/modules/venue/props';
 
@@ -62,8 +63,8 @@ export const STUDIO_AUDIENCE: Place = {
       const sign: V3[] = [[-1.1, 3.55, D], [1.1, 3.55, D], [1.1, 4.15, D], [-1.1, 4.15, D]];
       poly(sign, '#2a0808', '#ef4444');
       const [sx, sy] = P([0, 3.85, D]);
-      g.save(); g.fillStyle = '#ef4444'; g.shadowColor = '#ef4444'; g.shadowBlur = 10 * d.dpr;
-      g.font = font(0.42 * ppm([0, 3.85, D])); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('APPLAUSE', sx, sy); g.restore();
+      // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
+      textPic(g, 'APPLAUSE', sx, sy, font(0.42 * ppm([0, 3.85, D])), '#ef4444', 'middle', 10 * d.dpr);
     }
     if (eye[0] > -W) poly([[-W, 0, 0], [-W, 0, D], [-W, H, D], [-W, H, 0]], c.edge);
     if (eye[0] < W) poly([[W, 0, 0], [W, 0, D], [W, H, D], [W, H, 0]], c.edge);
