@@ -18,11 +18,11 @@
  * Why a separate file: each place is its own module repo. Used by: src/app.ts (StudioAudienceView).
  */
 
-import { PlaceView } from '../../src/modules/venue/view';
-import type { Place, V3, Draw } from '../../src/modules/venue/set';
-import { textPic } from '../../src/modules/venue/glow-pics';
-import type { Format } from '../../src/modules/venue/client';
-import { box } from '../../src/modules/venue/props';
+import { PlaceView } from '../../../../src/modules/venue/view';
+import type { Place, V3, Draw } from '../../../../src/modules/venue/set';
+import { textPic } from '../../../../src/modules/venue/glow-pics';
+import type { Format } from '../../../../src/modules/venue/client';
+import { box } from '../../../../src/modules/venue/props';
 
 /** The half width, depth and height of the studio, metres. */
 const W = 7, D = 12, H = 4.5;
