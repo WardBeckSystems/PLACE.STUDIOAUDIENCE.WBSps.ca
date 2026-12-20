@@ -7,15 +7,15 @@
  *   where a position stands   Across is left … right. On the set it is on the front speakers. Higher up the risers
  *                             turns it more to the surrounds (the top tier three quarters there) and gives more of the
  *                             room.
- *   how tall it stands        How loud (flat = OFF … +10 dB). The lit core in it is its meter.
+ *   how tall it stands        How loud (flat = OFF … +10 decibels). The lit core in it is its meter.
  *
- * Positions 1-4 start as the mics of the hosts on the set, 5-16 as the seats of the audience. The object at each is
+ * Positions 1-4 start as the microphones of the hosts on the set, 5-16 as the seats of the audience. The object at each is
  * its WHAT. The TAP mixes (PLACE.STAGE.WBSps.ca/rust/venues, /api/audience) to wbs-audience-mix. The rack, the faces
  * and the hand are the venue kit (src/modules/venue). This file is the place.
  *
  * Why: the user asked for it (user, 2026-12-06: "then there is a studio audience", "yes seperate field").
  *
- * Why a separate file: each place is its own module repo. Used by: src/app.ts (StudioAudienceView).
+ * Why a separate file: each place is its own module repository. Used by: src/app.ts (StudioAudienceView).
  */
 
 import { PlaceView } from '../../../../src/modules/venue/view';
@@ -25,60 +25,60 @@ import type { Format } from '../../../../src/modules/venue/client';
 import { box } from '../../../../src/modules/venue/props';
 
 /** The half width, depth and height of the studio, metres. */
-const W = 7, D = 12, H = 4.5;
-/** Where the pan y goes on the floor: 0 on the set … 1 the top tier. */
-const Z0 = D - 1.8, Z1 = 1.2;
-/** Gives the floor depth of pan y. */
-const zOf = (y: number) => Z0 + y * (Z1 - Z0);
+const HALF_WIDTH = 7, DEPTH = 12, HEIGHT = 4.5;
+/** Where the pan depth goes on the floor: 0 on the set … 1 the top tier. */
+const BACK_DEPTH = DEPTH - 1.8, FRONT_DEPTH = 1.2;
+/** Gives the floor depth of a pan depth. */
+const depthOf = (panDepth: number) => BACK_DEPTH + panDepth * (FRONT_DEPTH - BACK_DEPTH);
 /** The stage and its height. */
-const STAGE = D - 3.6, STAGE_H = 0.3;
-/** The three tiers: from Z, to Z, height. The floor in front of the stage is the lane of the cameras. */
+const STAGE = DEPTH - 3.6, STAGE_HEIGHT = 0.3;
+/** The three tiers: from depth, to depth, height. The floor in front of the stage is the lane of the cameras. */
 const TIERS: [number, number, number][] = [[4.9, 6.8, 0.45], [3.0, 4.9, 0.9], [0, 3.0, 1.35]];
-/** The home rows: pan y and the x of each position. */
+/** The home rows: pan depth and the pan across of each position. */
 const ROWS: [number, number[]][] = [[0.12, [-0.45, -0.15, 0.15, 0.45]], [0.5, [-0.6, -0.2, 0.2, 0.6]], [0.7, [-0.6, -0.2, 0.2, 0.6]], [0.9, [-0.6, -0.2, 0.2, 0.6]]];
-/** The speakers of each format: name, x, y, z, and the channel that lights it. */
-const SPK: Record<Format, [string, number, number, number, number][]> = {
-  '2.0': [['L', -W * 0.7, 3.2, D - 0.3, 0], ['R', W * 0.7, 3.2, D - 0.3, 1]],
-  '4.0': [['L', -W * 0.7, 3.2, D - 0.3, 0], ['R', W * 0.7, 3.2, D - 0.3, 1], ['Ls', -W, 3.4, 0.8, 2], ['Rs', W, 3.4, 0.8, 3]],
-  '5.1': [['L', -W * 0.7, 3.2, D - 0.3, 0], ['R', W * 0.7, 3.2, D - 0.3, 1], ['C', 0, 3.5, D - 0.3, 2], ['Ls', -W, 3.4, 0.8, 4], ['Rs', W, 3.4, 0.8, 5]],
+/** The speakers of each format: name, across, height, depth, and the channel that lights it. */
+const SPEAKERS: Record<Format, [string, number, number, number, number][]> = {
+  '2.0': [['L', -HALF_WIDTH * 0.7, 3.2, DEPTH - 0.3, 0], ['R', HALF_WIDTH * 0.7, 3.2, DEPTH - 0.3, 1]],
+  '4.0': [['L', -HALF_WIDTH * 0.7, 3.2, DEPTH - 0.3, 0], ['R', HALF_WIDTH * 0.7, 3.2, DEPTH - 0.3, 1], ['Ls', -HALF_WIDTH, 3.4, 0.8, 2], ['Rs', HALF_WIDTH, 3.4, 0.8, 3]],
+  '5.1': [['L', -HALF_WIDTH * 0.7, 3.2, DEPTH - 0.3, 0], ['R', HALF_WIDTH * 0.7, 3.2, DEPTH - 0.3, 1], ['C', 0, 3.5, DEPTH - 0.3, 2], ['Ls', -HALF_WIDTH, 3.4, 0.8, 4], ['Rs', HALF_WIDTH, 3.4, 0.8, 5]],
 };
 
 /** The STUDIO AUDIENCE place. Why: the venue kit draws and pans from it. */
 export const STUDIO_AUDIENCE: Place = {
   key: 'audience', name: 'STUDIO AUDIENCE', camY: 6.5, z0: 6.5, hmax: 2.2, r: 0.3, format0: '2.0',
-  fit: [[-W, 0, 0], [W, 0, 0], [-W, H, D], [W, H, D]],
-  home: (k) => { for (const [y, xs] of ROWS) { if (k < xs.length) return [xs[k], y]; k -= xs.length; } return [0, 0.5]; },
-  clamp: (x, y) => [Math.max(-1, Math.min(1, x)), Math.max(0, Math.min(1, y))],
-  toWorld: (x, y) => [x * W * 0.85, zOf(y)],
-  fromWorld: (X, Z) => [X / (W * 0.85), (Z - Z0) / (Z1 - Z0)],
-  speakers: (f) => SPK[f],
-  props0: (n) => (n <= 4 ? 'MIC' : 'CHAIR'),
-  ground: (_X, Z) => (Z >= STAGE ? STAGE_H : TIERS.find(([z0, z1]) => Z >= z0 && Z < z1)?.[2] ?? 0),
-  drawFloor: (d: Draw) => {
-    const { g, poly, P, c, font, ppm, eye } = d;
+  fit: [[-HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, 0], [-HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH]],
+  home: (positionIndex) => { for (const [panDepth, acrossList] of ROWS) { if (positionIndex < acrossList.length) return [acrossList[positionIndex], panDepth]; positionIndex -= acrossList.length; } return [0, 0.5]; },
+  clamp: (panAcross, panDepth) => [Math.max(-1, Math.min(1, panAcross)), Math.max(0, Math.min(1, panDepth))],
+  toWorld: (panAcross, panDepth) => [panAcross * HALF_WIDTH * 0.85, depthOf(panDepth)],
+  fromWorld: (worldAcross, worldDepth) => [worldAcross / (HALF_WIDTH * 0.85), (worldDepth - BACK_DEPTH) / (FRONT_DEPTH - BACK_DEPTH)],
+  speakers: (format) => SPEAKERS[format],
+  props0: (positionNumber) => (positionNumber <= 4 ? 'MIC' : 'CHAIR'),
+  ground: (_worldAcross, worldDepth) => (worldDepth >= STAGE ? STAGE_HEIGHT : TIERS.find(([tierFront, tierBack]) => worldDepth >= tierFront && worldDepth < tierBack)?.[2] ?? 0),
+  drawFloor: (draw: Draw) => {
+    const { g: context, poly: polygon, P: project, c: colours, font, ppm: pixelsPerMetre, eye } = draw;
     // The walls around the camera: the back wall of the set, its flats, the APPLAUSE sign; the sides.
-    if (eye[2] < D) {
-      poly([[-W, 0, D], [W, 0, D], [W, H, D], [-W, H, D]], c.drop);
-      for (const [x0, x1] of [[-W * 0.8, -W * 0.3], [-W * 0.25, W * 0.25], [W * 0.3, W * 0.8]]) poly([[x0, STAGE_H, D], [x1, STAGE_H, D], [x1, 3.0, D], [x0, 3.0, D]], c.glass, c.board);
-      const sign: V3[] = [[-1.1, 3.55, D], [1.1, 3.55, D], [1.1, 4.15, D], [-1.1, 4.15, D]];
-      poly(sign, '#2a0808', '#ef4444');
-      const [sx, sy] = P([0, 3.85, D]);
+    if (eye[2] < DEPTH) {
+      polygon([[-HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH]], colours.drop);
+      for (const [flatLeft, flatRight] of [[-HALF_WIDTH * 0.8, -HALF_WIDTH * 0.3], [-HALF_WIDTH * 0.25, HALF_WIDTH * 0.25], [HALF_WIDTH * 0.3, HALF_WIDTH * 0.8]]) polygon([[flatLeft, STAGE_HEIGHT, DEPTH], [flatRight, STAGE_HEIGHT, DEPTH], [flatRight, 3.0, DEPTH], [flatLeft, 3.0, DEPTH]], colours.glass, colours.board);
+      const sign: V3[] = [[-1.1, 3.55, DEPTH], [1.1, 3.55, DEPTH], [1.1, 4.15, DEPTH], [-1.1, 4.15, DEPTH]];
+      polygon(sign, '#2a0808', '#ef4444');
+      const [signAcross, signDown] = project([0, 3.85, DEPTH]);
       // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
-      textPic(g, 'APPLAUSE', sx, sy, font(0.42 * ppm([0, 3.85, D])), '#ef4444', 'middle', 10 * d.dpr);
+      textPic(context, 'APPLAUSE', signAcross, signDown, font(0.42 * pixelsPerMetre([0, 3.85, DEPTH])), '#ef4444', 'middle', 10 * draw.dpr);
     }
-    if (eye[0] > -W) poly([[-W, 0, 0], [-W, 0, D], [-W, H, D], [-W, H, 0]], c.edge);
-    if (eye[0] < W) poly([[W, 0, 0], [W, 0, D], [W, H, D], [W, H, 0]], c.edge);
+    if (eye[0] > -HALF_WIDTH) polygon([[-HALF_WIDTH, 0, 0], [-HALF_WIDTH, 0, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, 0]], colours.edge);
+    if (eye[0] < HALF_WIDTH) polygon([[HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, 0]], colours.edge);
     // The studio floor, the stage, the risers (the far tier first).
-    poly([[-W, 0, 0], [W, 0, 0], [W, 0, D], [-W, 0, D]], c.floor);
-    box(d, 0, (STAGE + D) / 2, W * 1.6, D - STAGE, 0, STAGE_H, c.board, c.edge, c.seat);
-    const tiers = [...TIERS].sort((a, b) => Math.abs(b[0] + b[1] - 2 * eye[2]) - Math.abs(a[0] + a[1] - 2 * eye[2]));
-    for (const [z0, z1, h] of tiers) box(d, 0, (z0 + z1) / 2, W * 1.5, z1 - z0, 0, h, c.seat, c.edge, c.board);
+    polygon([[-HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, DEPTH], [-HALF_WIDTH, 0, DEPTH]], colours.floor);
+    box(draw, 0, (STAGE + DEPTH) / 2, HALF_WIDTH * 1.6, DEPTH - STAGE, 0, STAGE_HEIGHT, colours.board, colours.edge, colours.seat);
+    const tiers = [...TIERS].sort((first, second) => Math.abs(second[0] + second[1] - 2 * eye[2]) - Math.abs(first[0] + first[1] - 2 * eye[2]));
+    for (const [tierFront, tierBack, tierHeight] of tiers) box(draw, 0, (tierFront + tierBack) / 2, HALF_WIDTH * 1.5, tierBack - tierFront, 0, tierHeight, colours.seat, colours.edge, colours.board);
   },
 };
 
 /** The STUDIO AUDIENCE view: the venue kit with this place. Why: src/app.ts builds it. */
 export class StudioAudienceView extends PlaceView {
-  constructor(el: HTMLElement) {
-    super(el, STUDIO_AUDIENCE, 'M456 STUDIO AUDIENCE: the set up front, the audience on three tiers of risers. Across is left … right, how high up the risers how much toward the surrounds and the room, how tall how loud; what stands at each is its WHAT. Drag a column to move it, drag its top (or the wheel) for its level; drag the studio to turn round in it');
+  constructor(element: HTMLElement) {
+    super(element, STUDIO_AUDIENCE, 'M456 STUDIO AUDIENCE: the set up front, the audience on three tiers of risers. Across is left … right, how high up the risers how much toward the surrounds and the room, how tall how loud; what stands at each is its WHAT. Drag a column to move it, drag its top (or the wheel) for its level; drag the studio to turn round in it');
   }
 }
