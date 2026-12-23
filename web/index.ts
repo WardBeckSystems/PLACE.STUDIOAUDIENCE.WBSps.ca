@@ -45,17 +45,17 @@ const SPEAKERS: Record<Format, [string, number, number, number, number][]> = {
 
 /** The STUDIO AUDIENCE place. Why: the venue kit draws and pans from it. */
 export const STUDIO_AUDIENCE: Place = {
-  key: 'audience', name: 'STUDIO AUDIENCE', camY: 6.5, z0: 6.5, hmax: 2.2, r: 0.3, format0: '2.0',
+  key: 'audience', name: 'STUDIO AUDIENCE', cameraHeight: 6.5, cameraDepth: 6.5, hmax: 2.2, radius: 0.3, format0: '2.0',
   fit: [[-HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, 0], [-HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH]],
   home: (positionIndex) => { for (const [panDepth, acrossList] of ROWS) { if (positionIndex < acrossList.length) return [acrossList[positionIndex], panDepth]; positionIndex -= acrossList.length; } return [0, 0.5]; },
   clamp: (panAcross, panDepth) => [Math.max(-1, Math.min(1, panAcross)), Math.max(0, Math.min(1, panDepth))],
   toWorld: (panAcross, panDepth) => [panAcross * HALF_WIDTH * 0.85, depthOf(panDepth)],
   fromWorld: (worldAcross, worldDepth) => [worldAcross / (HALF_WIDTH * 0.85), (worldDepth - BACK_DEPTH) / (FRONT_DEPTH - BACK_DEPTH)],
   speakers: (format) => SPEAKERS[format],
-  props0: (positionNumber) => (positionNumber <= 4 ? 'MIC' : 'CHAIR'),
+  initialProperties: (positionNumber) => (positionNumber <= 4 ? 'MIC' : 'CHAIR'),
   ground: (_worldAcross, worldDepth) => (worldDepth >= STAGE ? STAGE_HEIGHT : TIERS.find(([tierFront, tierBack]) => worldDepth >= tierFront && worldDepth < tierBack)?.[2] ?? 0),
   drawFloor: (draw: Draw) => {
-    const { g: context, poly: polygon, P: project, c: colours, font, ppm: pixelsPerMetre, eye } = draw;
+    const { context: context, polygon: polygon, project: project, colours: colours, font, ppm: pixelsPerMetre, eye } = draw;
     // The walls around the camera: the back wall of the set, its flats, the APPLAUSE sign; the sides.
     if (eye[2] < DEPTH) {
       polygon([[-HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH]], colours.drop);
@@ -64,7 +64,7 @@ export const STUDIO_AUDIENCE: Place = {
       polygon(sign, '#2a0808', '#ef4444');
       const [signAcross, signDown] = project([0, 3.85, DEPTH]);
       // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
-      textPic(context, 'APPLAUSE', signAcross, signDown, font(0.42 * pixelsPerMetre([0, 3.85, DEPTH])), '#ef4444', 'middle', 10 * draw.dpr);
+      textPic(context, 'APPLAUSE', signAcross, signDown, font(0.42 * pixelsPerMetre([0, 3.85, DEPTH])), '#ef4444', 'middle', 10 * draw.pixelRatio);
     }
     if (eye[0] > -HALF_WIDTH) polygon([[-HALF_WIDTH, 0, 0], [-HALF_WIDTH, 0, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, 0]], colours.edge);
     if (eye[0] < HALF_WIDTH) polygon([[HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, 0]], colours.edge);
