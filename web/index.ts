@@ -20,7 +20,7 @@
 
 import { PlaceView } from '../../../../src/modules/venue/view';
 import type { Place, V3, Draw } from '../../../../src/modules/venue/set';
-import { textPic } from '../../../../src/modules/venue/glow-pics';
+import { textPicture } from '../../../../src/modules/venue/glow-pics';
 import type { Format } from '../../../../src/modules/venue/client';
 import { box } from '../../../../src/modules/venue/props';
 
@@ -64,7 +64,7 @@ export const STUDIO_AUDIENCE: Place = {
       polygon(sign, '#2a0808', '#ef4444');
       const [signAcross, signDown] = project([0, 3.85, DEPTH]);
       // A picture (#106): while the camera moves the floor is drawn on the set's canvas, where a text restyles the page.
-      textPic(context, 'APPLAUSE', signAcross, signDown, font(0.42 * pixelsPerMetre([0, 3.85, DEPTH])), '#ef4444', 'middle', 10 * draw.pixelRatio);
+      textPicture(context, 'APPLAUSE', signAcross, signDown, font(0.42 * pixelsPerMetre([0, 3.85, DEPTH])), '#ef4444', 'middle', 10 * draw.pixelRatio);
     }
     if (eye[0] > -HALF_WIDTH) polygon([[-HALF_WIDTH, 0, 0], [-HALF_WIDTH, 0, DEPTH], [-HALF_WIDTH, HEIGHT, DEPTH], [-HALF_WIDTH, HEIGHT, 0]], colours.edge);
     if (eye[0] < HALF_WIDTH) polygon([[HALF_WIDTH, 0, 0], [HALF_WIDTH, 0, DEPTH], [HALF_WIDTH, HEIGHT, DEPTH], [HALF_WIDTH, HEIGHT, 0]], colours.edge);
