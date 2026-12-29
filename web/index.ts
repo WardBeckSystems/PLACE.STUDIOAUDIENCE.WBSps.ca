@@ -10,7 +10,7 @@
  *   how tall it stands        How loud (flat = OFF … +10 decibels). The lit core in it is its meter.
  *
  * Positions 1-4 start as the microphones of the hosts on the set, 5-16 as the seats of the audience. The object at each is
- * its WHAT. The TAP mixes (PLACE.STAGE.WBSps.ca/rust/venues, /api/audience) to wbs-audience-mix. The rack, the faces
+ * its WHAT. The TAP mixes (SUB MODULE - PLACE.STAGE.WBSps.ca/rust/venues, /api/audience) to wbs-audience-mix. The rack, the faces
  * and the hand are the venue kit (src/modules/venue). This file is the place.
  *
  * Why: the user asked for it (user, 2026-12-06: "then there is a studio audience", "yes seperate field").
